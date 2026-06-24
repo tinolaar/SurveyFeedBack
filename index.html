@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Customer Feedback Form</title>
+
+<style>
+  body {
+    font-family: Arial;
+    background: #f4f6f9;
+    padding: 30px;
+  }
+
+  .box {
+    max-width: 550px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  h2 {
+    margin-bottom: 5px;
+  }
+
+  p {
+    margin-bottom: 20px;
+    color: #666;
+  }
+
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+
+  .radio-group {
+    margin-top: 8px;
+  }
+
+  .radio-group label {
+    font-weight: normal;
+    display: block;
+    margin: 5px 0;
+  }
+
+  button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #2d6cdf;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #1f56b3;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <form id="googleForm">
+
+    <h2>Customer Feedback</h2>
+    <p>Please fill out all fields below</p>
+
+    <!-- NAME -->
+    <label>Full Name</label>
+    <input type="text" name="name" required>
+
+    <!-- EMAIL -->
+    <label>Email Address</label>
+    <input type="email" name="email" required>
+
+    <!-- SERVICE -->
+    <label>Service Used</label>
+    <select name="service" required>
+      <option value="">-- Select --</option>
+      <option value="Website">Website</option>
+      <option value="Mobile App">Mobile App</option>
+      <option value="Support">Customer Support</option>
+    </select>
+
+    <!-- RATING -->
+    <label>Rating</label>
+    <div class="radio-group">
+      <label><input type="radio" name="rating" value="Excellent" required> Excellent</label>
+      <label><input type="radio" name="rating" value="Good"> Good</label>
+      <label><input type="radio" name="rating" value="Average"> Average</label>
+      <label><input type="radio" name="rating" value="Poor"> Poor</label>
+    </div>
+
+    <!-- COMMENTS -->
+    <label>Comments</label>
+    <textarea name="comments" rows="4"></textarea>
+
+    <button type="submit">Submit</button>
+
+  </form>
+
+</div>
+
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbwlQGugJv0iuQaU3sl-HvHDJlEFednFFHh3PSlvMbVyMpuYQ2s5uraC4zp0-7znAaA/exec";
+const form = document.getElementById("googleForm");
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+
+  const formData = new FormData(form);
+
+  // 🔥 DEBUG: show exactly what is being sent
+  console.log("=== FORM DATA SENT ===");
+  for (let [key, value] of formData.entries()) {
+    console.log(key + ":", value);
+  }
+
+  fetch(scriptURL, {
+    method: "POST",
+    body: formData
+  })
+  .then(res => res.text())
+  .then(data => {
+    console.log("SERVER RESPONSE:", data);
+    alert("Submitted successfully!");
+    form.reset();
+  })
+  .catch(err => {
+    console.error(err);
+    alert("Error: " + err.message);
+  });
+});
+</script>
+
+</body>
+</html>
